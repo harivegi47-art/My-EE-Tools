@@ -31,7 +31,7 @@ class N_Bits(): #Takes a value and width and creates a BitVector for it.
     def __setitem__(self, key, value):  #defines what is assigned value when key is being accessed and assigned a value
         if value not in (0, 1, False, True):
             raise ValueError("A bit must be 0 or 1")
-        self.vector[key] = value  
+        self.vector[key] = int(value)  
         self.value = 0                  #updates the value of N_Bits (since BitVector changed, value also changes)
         for b in self.vector:
             self.value = (self.value << 1) | b

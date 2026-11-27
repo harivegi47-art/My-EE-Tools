@@ -244,3 +244,30 @@ demux_1to2(0, 1)
 `demux_1to2(0,1)` → `(1, 0)`
 `demux_1to2(1,0)` → `(0, 0)`
 `demux_1to2(1,1)` → `(0, 1)`
+
+## register.py
+This is the file containing the register implementations built using D-Flip-Flops (`latch_and_FF.py`) and 2-to-1 multiplexers (`mux_demux.py`), used for synchronous multi-bit data storage across the project.
+
+### N-Bit Parallel Load Register (`Nbit_ll_register`)
+It instantiates an N-bit array of positive-edge-triggered `D_FF` components driven by a shared `clock` instance. Each bit cell pairs a `mux_2to1` with a `D_FF` to implement synchronous load/hold control in hardware without clock gating: when `load` is high (`1`), new parallel input bits are loaded on the clock edge; when `load` is low (`0`), each flip-flop circulates and holds its current stored bit (`Q`).
+
+Example
+```python
+clk = clock()
+reg = Nbit_ll_register(4, clk)
+reg.update([1, 0, 1, 0], load=1)
+```
+
+#### Methods
+- `__init__(N, clk)`
+  - Inputs: `N` (`int`, strictly positive, booleans rejected) — bit-width capacity of the register; `clk` (`clock` instance from `clock.py`) — shared synchronization clock.
+  - Output: `None` (initializes an `N`-bit register with all flip-flops set to `0`).
+- `update(n_inputs, load=1)`
+  - Inputs: `n_inputs` (`N_Bits`, `list`, or `tuple` of length `N` containing `0`, `1`, `True`, or `False`) — parallel input bits; `load` (`int` or `bool` in `(0, 1, True, False)`, default `1`) — synchronous control signal (`1` to load `n_inputs`, `0` to hold current state).
+  - Output: `None` (routes either the current stored bits or `n_inputs` through `mux_2to1` into each `D_FF`).
+- `read()`
+  - Inputs: None.
+  - Output: `str` — the current stored `N`-bit state as a binary string (e.g., `'1010'`).
+- `reset()`
+  - Inputs: None.
+  - Output: `None` (asynchronously resets all `N` flip-flops in the register to `0`).

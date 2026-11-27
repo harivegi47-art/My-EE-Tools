@@ -39,3 +39,16 @@ D latch follows D as long as E is active and hence before conditions matter, whe
 This file is responsible for exhaustively verifying the combinational routing functions (`mux_2to1` and `demux_1to2`) implemented in `Logic_files/mux_demux.py`.
 It iterates through every possible binary input combination—all 8 combinations of `(a, b, s)` for the 2-to-1 MUX and all 4 combinations of `(s, i)` for the 1-to-2 DeMUX—and uses standard `assert` statements against reference truth-table dictionaries to ensure every output matches expected hardware behavior.
 Run the file to use it.
+
+## test_register.py
+This file is responsible for verifying the synchronous parallel-load register implementation (`Nbit_ll_register`) in `Logic_files/register.py` across sequential timing, control signals, and register capacities.
+
+It validates the component using standard `assert` statements across six test scenarios:
+1. initialization: Instantiates `clk = clock()` and `fourbit_reg = Nbit_ll_register(4, clk)` and verifies that `fourbit_reg.read()` initializes all internal flip-flops to `0` (`'0000'`).
+2. Load active testing: Confirms that 4-bit patterns supplied both as a Python list (`[1, 0, 1, 0]`) and as an `N_Bits` vector instance (`test_bv = N_Bits(5, 4)`) are latched properly into `fourbit_reg` across positive `clk.tick()` transitions (`'1010'` and `'0101'`).
+3. Testing load = 0 (Holding action): Ensures that calling `fourbit_reg.update([1, 0, 1, 0], 0)` preserves the stored value (`'0101'`) across `clk.tick()` transitions even when new input bits are applied.
+4. Clock edge sensitivity: Verifies that calling `fourbit_reg.update([1, 0, 1, 0])` while `clk.state` remains constant high (`1`) or transitions across a falling edge (`1 -> 0` via `clk.tick()`) does not alter `fourbit_reg.read()` (`'0101'`).
+5. Reset: Confirms that calling `fourbit_reg.reset()` immediately clears `fourbit_reg.read()` back to `'0000'`.
+6. variety of register bits capacity demonstration: Demonstrates proper initialization across varying register capacities using `onebit_reg = Nbit_ll_register(1, clk)` (`onebit_reg.read() == '0'`) and `eightbit_reg = Nbit_ll_register(8, clk)` (`eightbit_reg.read() == '00000000'`).
+
+Run the file to execute the register test suite.
