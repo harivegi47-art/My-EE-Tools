@@ -211,3 +211,36 @@ Q = dff.read()
 ```
 
 Using the instance method reset in the D FF sets the D FF to initializing conditions.
+
+## mux_demux.py
+This is the file containing the multiplexers and demultiplexers built using the primitive logic gates from `gates.py`, which will be used for signal routing and control logic further ahead in the project.
+
+### 2-to-1 MUX
+It takes two data bits (`a` and `b`) and one select bit (`s`), outputting `a` when `s` is low (`0`) and `b` when `s` is high (`1`).
+Example
+```python
+mux_2to1(0, 1, 1)
+```
+
+#### Truth table
+`mux_2to1(0,0,0)` → `0`
+`mux_2to1(0,0,1)` → `0`
+`mux_2to1(0,1,0)` → `0`
+`mux_2to1(0,1,1)` → `1`
+`mux_2to1(1,0,0)` → `1`
+`mux_2to1(1,0,1)` → `0`
+`mux_2to1(1,1,0)` → `1`
+`mux_2to1(1,1,1)` → `1`
+
+### 1-to-2 DeMUX
+It takes one select bit (`s`) and one data input bit (`i`), routing `i` to the first output when `s` is low (`0`) and to the second output when `s` is high (`1`), returning the two output lines as a tuple.
+Example
+```python
+demux_1to2(0, 1)
+```
+
+#### Truth table
+`demux_1to2(0,0)` → `(0, 0)`
+`demux_1to2(0,1)` → `(1, 0)`
+`demux_1to2(1,0)` → `(0, 0)`
+`demux_1to2(1,1)` → `(0, 1)`

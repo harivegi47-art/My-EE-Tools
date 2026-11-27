@@ -34,3 +34,8 @@ This is a distinction case between D latch and D FF. D latch has level-sensitive
 
 #### Test case 5: Showing in DFF only transition state matters
 D latch follows D as long as E is active and hence before conditions matter, whereas D FF only transmits during transition so before conditions or changes doesnt effect it. This check that
+
+## test_mux_demux.py
+This file is responsible for exhaustively verifying the combinational routing functions (`mux_2to1` and `demux_1to2`) implemented in `Logic_files/mux_demux.py`.
+It iterates through every possible binary input combination—all 8 combinations of `(a, b, s)` for the 2-to-1 MUX and all 4 combinations of `(s, i)` for the 1-to-2 DeMUX—and uses standard `assert` statements against reference truth-table dictionaries to ensure every output matches expected hardware behavior.
+Run the file to use it.

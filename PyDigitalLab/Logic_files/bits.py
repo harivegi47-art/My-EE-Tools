@@ -19,6 +19,8 @@ class N_Bits(): #Takes a value and width and creates a BitVector for it.
         else:
             padding = [0] * (width - len(self.vector))
             self.vector = padding + self.vector  # Adds the remaining slots with 0 (to make the bitvector of required width)
+    def __len__(self):
+        return len(self.vector)
 
     def __str__(self): #defines string attribute of N_Bits
         return "".join(map(str, self.vector))
